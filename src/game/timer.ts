@@ -1,4 +1,4 @@
-export function elapsedMilliseconds(startedAt: number, now = Date.now()): number {
+export function elapsedMilliseconds(startedAt: number, now = performance.now()): number {
   return Math.max(0, now - startedAt);
 }
 

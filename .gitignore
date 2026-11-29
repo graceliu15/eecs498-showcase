@@ -1,6 +1,8 @@
 node_modules/
 .env
 .env.local
+docs/designs/word-ladder-game.md
+docs/egm/word-ladder-game/
 dist/
 build/
 .DS_Store

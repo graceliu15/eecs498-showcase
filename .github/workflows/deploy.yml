@@ -36,7 +36,24 @@ jobs:
             exit 1
           fi
 
+      - name: Require Supabase public configuration for deployment
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_APP_BASE_URL: ${{ vars.VITE_APP_BASE_URL }}
+        shell: bash
+        run: |
+          if [[ -z "$VITE_SUPABASE_URL" || -z "$VITE_SUPABASE_PUBLISHABLE_KEY" || -z "$VITE_APP_BASE_URL" ]]; then
+            echo "Set VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, and VITE_APP_BASE_URL as repository variables." >&2
+            exit 1
+          fi
+
       - name: Build site
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_APP_BASE_URL: ${{ vars.VITE_APP_BASE_URL }}
         run: npm run build
 
       - name: Upload Pages artifact

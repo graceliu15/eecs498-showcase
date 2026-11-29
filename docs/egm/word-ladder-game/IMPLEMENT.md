@@ -33,7 +33,7 @@ Build order follows the design's Detailed Implementation list, re-sequenced so p
 | `src/components/PuzzleTimer.tsx` | Optional timer display toggle | done |
 | `src/components/PuzzlePlay.tsx` | Sequential clue solving and completion | done |
 | `src/App.tsx` | Loading, error, picker, and play state | done |
-| `src/styles.css` | Responsive, accessible interface styling | done |
+| `src/styles.css` | Responsive accessible styling with pastel blue and yellow palette | done |
 | `README.md` | Local setup, puzzle format, deployment instructions | done |
 | `.github/workflows/deploy.yml` | Build and publish to GitHub Pages | done |
 

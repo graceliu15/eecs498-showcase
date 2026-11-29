@@ -15,7 +15,3 @@ export function uppercaseInput(
     selectionEnd: value.slice(0, selectionEnd).toUpperCase().length,
   };
 }
-
-export function answersMatch(input: string, answer: string): boolean {
-  return input.trim().toUpperCase() === answer.trim().toUpperCase();
-}
