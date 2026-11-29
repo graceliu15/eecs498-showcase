@@ -5,8 +5,8 @@ design_doc_path: docs/designs/player-profiles-leaderboard.md
 date_opened: 2026-11-28
 current_step: 7
 last_update: 2026-11-28
-human_review_gate: pending
-next_step: human review gate in docs/egm/player-profiles-leaderboard/GOLDFISH.md; then /egm-implement docs/designs/player-profiles-leaderboard.md
+human_review_gate: passed
+next_step: /egm-implement docs/designs/player-profiles-leaderboard.md
 
 <!--
 Keep each header field on its own line; a reflowed header that runs the
@@ -61,4 +61,4 @@ person changes either one (pending, passed, or skipped-solo).
 - Each alternative includes a reason for rejection or deferral.
 - No code is included in the design document.
 - Design document path and basename match the feature slug: `docs/designs/player-profiles-leaderboard.md`.
-- Human review gate remains `pending` for Goldfish; this ledger does not set the gate.
+- Human review gate was marked `passed` by the user on 2026-11-28.

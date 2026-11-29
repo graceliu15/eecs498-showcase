@@ -1,7 +1,7 @@
 feature: player-profiles-leaderboard
 design_doc_path: docs/designs/player-profiles-leaderboard.md
 date_opened: 2026-11-28
-human_review_gate: pending
+human_review_gate: passed
 rounds: [1, 2, 3, 4]
 ---
 
@@ -9,7 +9,7 @@ rounds: [1, 2, 3, 4]
 
 Validation trace for `docs/designs/player-profiles-leaderboard.md`. Reviewer reports live in sibling files; reviewers were instructed not to read this directory.
 
-<!-- human_review_gate is controlled by a human and remains pending until explicitly changed. -->
+<!-- human_review_gate is set only by an explicit human decision. -->
 
 ## Round 1: 2026-11-28
 
@@ -80,8 +80,8 @@ Validation trace for `docs/designs/player-profiles-leaderboard.md`. Reviewer rep
 - **reports:** `goldfish-A-comprehension-r4.md`, `goldfish-B-critic-r4.md`, `goldfish-C-readiness-r4.md`
 - **verdicts:** A: comprehended the intended system and identified several blocker ambiguities. B: identified 12 blocker concerns; some were already covered by explicit product choices. C: NOT-READY with three concrete questions. The Round 4 reports preserve the blocker-focused findings.
 - **convergence:** A/B converged on rate-limit semantics, start/retry recovery, auth-token handling, deletion recovery, and repository history sanitization. C’s exact-origin, empty-board, and idempotency-conflict questions were separately resolved in the design.
-- **contract note:** Reviewers received the design doc and referenced files, not the Elephant conversation or prior Goldfish reports. The user required implementation-blocking issues only. After the reviews, the design was updated to resolve each blocker, including stable signup error handling. Per the user’s instruction this is the final Goldfish round and was not rerun against those final edits; the readiness judgment below is the orchestrator’s synthesis of the final text, not a claim that reviewers examined the post-review edits. Semantic puzzle validation remains excluded by product decision. The human review gate remains pending.
-- **human_review_gate:** pending
+- **contract note:** Reviewers received the design doc and referenced files, not the Elephant conversation or prior Goldfish reports. The user required implementation-blocking issues only. After the reviews, the design was updated to resolve each blocker, including stable signup error handling. Per the user’s instruction this is the final Goldfish round and was not rerun against those final edits; the readiness judgment below is the orchestrator’s synthesis of the final text, not a claim that reviewers examined the post-review edits. Semantic puzzle validation remains excluded by product decision. The user subsequently marked the human review gate passed.
+- **human_review_gate:** passed
 - **readiness:** ready
 
 ### Round 4 disposition: 2026-11-28
@@ -89,4 +89,4 @@ Validation trace for `docs/designs/player-profiles-leaderboard.md`. Reviewer rep
 - **Accepted and applied:** Specify the Pages and local URLs/origins; define empty leaderboard responses; map changed-payload idempotency reuse to `idempotency_conflict` / HTTP 409; make account/IP throttles reject if either bucket is exhausted and define `Retry-After`; specify trusted ingress IP handling; define canonical answer normalization, request/body limits, and shared idempotency hashing; make start idempotent and clarify authoritative start time; define completion response-loss behavior; distinguish absent from invalid auth tokens; make deletion timeout outcomes explicitly unconfirmed unless the verified Auth state establishes deletion; define signup trigger errors and email-confirmation UI; make the leaderboard projection/query and retired-version visibility explicit; and make the Git history sanitization process concrete.
 - **Not adopted:** Structural completeness or clue-quality validation at publication. The user explicitly directed that creator-provided puzzles be assumed valid and that the catalog do no validation or review. The design retains only mechanical relational constraints and clue-count maintenance.
 - **Deferred as non-blocking for this implementation:** Full profile pagination, cross-session instant leaderboard refresh, backup cadence, and additional cleanup scheduling. The existing design specifies bounded cleanup and safe defaults adequate for the first version.
-- **Final-round note:** The user requested that this be the final Goldfish round. The blocker fixes were applied after the fresh Round 4 reports and no further reviewer round was run. `readiness: ready` means the final design text has an implementable contract to the orchestrator’s judgment; it does not mean the unreviewed final edits received a second fresh review. `human_review_gate` remains pending and is not changed by this ledger.
+- **Final-round note:** The user requested that this be the final Goldfish round. The blocker fixes were applied after the fresh Round 4 reports and no further reviewer round was run. `readiness: ready` means the final design text has an implementable contract to the orchestrator’s judgment; it does not mean the unreviewed final edits received a second fresh review. The user later marked `human_review_gate: passed`.
