@@ -1,0 +1,235 @@
+:root {
+  font-family: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #25251f;
+  background: #f6f5f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --ink: #25251f;
+  --muted: #74736b;
+  --line: #deddd5;
+  --paper: #fffefa;
+  --accent: #315f52;
+  --accent-dark: #23483e;
+  --focus: #b45026;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button, input { font: inherit; }
+
+button { cursor: pointer; }
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:focus-visible, input:focus-visible, h1:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.page-shell {
+  width: min(100% - 2.5rem, 46rem);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 3.5rem 0 5rem;
+}
+
+.page-heading { margin-bottom: 2.5rem; }
+
+h1, p { margin-top: 0; }
+
+h1 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.eyebrow {
+  margin-bottom: 0.65rem;
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.intro, .state-shell > p { color: var(--muted); font-size: 1.05rem; }
+
+.puzzle-list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.puzzle-card {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  transition: border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+}
+
+.puzzle-card:hover {
+  transform: translateY(-1px);
+  border-color: #a4b7ae;
+  box-shadow: 0 7px 20px rgb(31 47 40 / 7%);
+}
+
+.puzzle-card-title { font-size: 1.15rem; font-weight: 700; }
+.puzzle-card-meta { color: var(--muted); font-size: 0.92rem; }
+.puzzle-card-meta strong { color: var(--ink); font-family: 'DM Mono', monospace; letter-spacing: 0.08em; }
+.empty-state { padding: 1rem 0; color: var(--muted); }
+
+.play-shell { width: min(100% - 2.5rem, 42rem); }
+
+.play-topbar {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+}
+
+.text-button, .secondary-button {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.text-button:hover, .secondary-button:hover { background: #eae9e2; }
+.back-button { margin-left: -0.8rem; }
+
+.timer-control { display: flex; align-items: center; gap: 0.75rem; }
+.timer { margin: 0; font-family: 'DM Mono', monospace; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.timer-control .text-button { padding-inline: 0.45rem; font-size: 0.88rem; }
+
+.puzzle-heading { margin-bottom: 1.2rem; }
+.puzzle-heading .eyebrow { margin-bottom: 0; }
+.step-count { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.word-ladder {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ladder-rung {
+  display: flex;
+  min-height: 3.8rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+}
+
+.start-rung { border-color: #c7d4cd; background: #edf2ee; }
+.rung-label { flex: 0 0 auto; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.ladder-word { overflow-wrap: anywhere; font-family: 'DM Mono', monospace; font-size: 1.15rem; font-weight: 500; letter-spacing: 0.12em; text-align: right; }
+
+.clue-panel, .completion-panel {
+  padding: clamp(1.2rem, 5vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  box-shadow: 0 12px 34px rgb(31 47 40 / 4%);
+}
+
+.clue-text {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.answer-form label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 600; }
+.answer-controls { display: flex; align-items: stretch; gap: 0.65rem; }
+
+.answer-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.15rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #bdbcb3;
+  border-radius: 0.6rem;
+  background: white;
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.primary-button {
+  min-height: 3.15rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--accent-dark);
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.primary-button:hover:not(:disabled) { background: var(--accent-dark); }
+.live-feedback { margin: 0.85rem 0 0; color: var(--accent-dark); font-size: 0.95rem; font-weight: 600; }
+.completion-panel { margin-top: 1.4rem; text-align: center; }
+.completion-panel h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+.completion-time-label { margin: 1.5rem 0 0.2rem; color: var(--muted); }
+.completion-time { margin-bottom: 1.5rem; font-family: 'DM Mono', monospace; font-size: 2.6rem; font-variant-numeric: tabular-nums; }
+.completion-actions { display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap; }
+.state-shell { display: flex; min-height: 60vh; flex-direction: column; align-items: flex-start; justify-content: center; }
+.state-shell h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 40rem) {
+  .page-shell { width: min(100% - 2rem, 46rem); padding-top: 2rem; }
+  .play-shell { width: min(100% - 2rem, 42rem); }
+  .play-topbar { margin-bottom: 1.7rem; }
+  .answer-controls { flex-direction: column; }
+  .answer-controls .primary-button { width: 100%; }
+  .clue-panel, .completion-panel { border-radius: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}

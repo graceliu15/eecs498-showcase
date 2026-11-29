@@ -1,0 +1,55 @@
+[
+  {
+    "id": "night-shift",
+    "title": "Night Shift",
+    "startWord": "NIGHT",
+    "steps": [
+      {
+        "clue": "Rearrange NIGHT to form a word meaning an object or entity.",
+        "answer": "THING"
+      },
+      {
+        "clue": "Change G to K to make a word meaning to use your mind.",
+        "answer": "THINK"
+      },
+      {
+        "clue": "Complete the phrase ‘think ___’, meaning a group of experts.",
+        "answer": "TANK"
+      }
+    ]
+  },
+  {
+    "id": "cold-to-gold",
+    "title": "Cold to Gold",
+    "startWord": "COLD",
+    "steps": [
+      {
+        "clue": "Change C to G to name a precious metal.",
+        "answer": "GOLD"
+      },
+      {
+        "clue": "Add E and rearrange to name a small place to stay.",
+        "answer": "LODGE"
+      },
+      {
+        "clue": "Remove D and rearrange to mean look at intently.",
+        "answer": "OGLE"
+      }
+    ]
+  },
+  {
+    "id": "heart-and-hearth",
+    "title": "Heart and Hearth",
+    "startWord": "HEART",
+    "steps": [
+      {
+        "clue": "Rearrange HEART to name the planet we live on.",
+        "answer": "EARTH"
+      },
+      {
+        "clue": "Add H and rearrange to name the stone floor around a fireplace.",
+        "answer": "HEARTH"
+      }
+    ]
+  }
+]
