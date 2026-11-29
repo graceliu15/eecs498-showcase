@@ -4,6 +4,7 @@ import { AccountMenu } from './components/AccountMenu';
 import { AuthForm } from './components/AuthForm';
 import { LeaderboardPage } from './components/LeaderboardPage';
 import { ProfilePage } from './components/ProfilePage';
+import { PuzzleAdminPage } from './components/PuzzleAdminPage';
 import { PuzzlePicker } from './components/PuzzlePicker';
 import { PuzzlePlay } from './components/PuzzlePlay';
 import { getAllPuzzles } from './data/puzzleCatalog';
@@ -13,7 +14,27 @@ import type { PuzzleSummary } from './types/puzzle';
 import type { LeaderboardPuzzleOption, PersonalBest, PlayerProfile } from './types/profile';
 
 type CatalogStatus = 'loading' | 'error' | 'loaded';
-type Screen = 'puzzles' | 'play' | 'auth' | 'profile' | 'leaderboard';
+type Screen = 'puzzles' | 'play' | 'auth' | 'profile' | 'leaderboard' | 'puzzle-admin';
+
+function WordChemistBrand({ onHome }: { onHome: () => void }) {
+  return (
+    <button className="brand-home-button" type="button" onClick={onHome} aria-label="Word Chemist home" title="Back to puzzles">
+      <span className="word-chemist-brand">
+        <svg className="brand-flask" viewBox="0 0 48 48" aria-hidden="true">
+          <path className="flask-outline" d="M18 5h12M20 5v13L11.7 34.1A5.7 5.7 0 0 0 16.6 43h14.8a5.7 5.7 0 0 0 4.9-8.9L28 18V5" />
+          <path className="flask-liquid" d="m16.2 31-4.5 7.1a3.3 3.3 0 0 0 2.8 5h19a3.3 3.3 0 0 0 2.8-5L31.8 31c-4.8 1.9-10.8 1.9-15.6 0Z" />
+          <circle className="flask-bubble" cx="20" cy="28" r="2" />
+          <circle className="flask-bubble flask-bubble-small" cx="28" cy="24" r="1.3" />
+          <path className="flask-glint" d="M16 37h4m4 0h1" />
+        </svg>
+        <span className="brand-copy">
+          <span className="brand-title">Word Chemist</span>
+          <span className="brand-caption">The wordplay laboratory</span>
+        </span>
+      </span>
+    </button>
+  );
+}
 
 export default function App() {
   const [status, setStatus] = useState<CatalogStatus>('loading');
@@ -93,7 +114,7 @@ export default function App() {
     if (status === 'loaded' && screen === 'puzzles') pickerHeadingRef.current?.focus();
   }, [status, screen]);
 
-  const navigate = (view: 'auth' | 'profile' | 'leaderboard', mode: 'signin' | 'signup' = 'signin') => {
+  const navigate = (view: 'auth' | 'profile' | 'leaderboard' | 'puzzle-admin', mode: 'signin' | 'signup' = 'signin') => {
     setRecovery(false);
     setAuthInitialMode(mode);
     setScreen(view);
@@ -103,24 +124,28 @@ export default function App() {
   const refreshAccount = () => setAccountRevision((revision) => revision + 1);
 
   if (status === 'loading') {
-    return <main className="page-shell state-shell" aria-live="polite"><p>Loading puzzles…</p></main>;
+    return <><header className="site-header"><WordChemistBrand onHome={backToPuzzles} /></header><main className="page-shell state-shell" aria-live="polite"><p>Loading puzzles…</p></main></>;
   }
 
   if (status === 'error') {
     return (
-      <main className="page-shell state-shell">
-        <h1 ref={errorHeadingRef} tabIndex={-1}>Unable to load puzzles</h1>
-        <p>{supabaseConfigError ?? (loadError || 'Please try again.')}</p>
-        <button className="primary-button" type="button" onClick={() => void loadPuzzles()}>Retry</button>
-      </main>
+      <>
+        <header className="site-header"><WordChemistBrand onHome={backToPuzzles} /></header>
+        <main className="page-shell state-shell">
+          <h1 ref={errorHeadingRef} tabIndex={-1}>Unable to load puzzles</h1>
+          <p>{supabaseConfigError ?? (loadError || 'Please try again.')}</p>
+          <button className="primary-button" type="button" onClick={() => void loadPuzzles()}>Retry</button>
+        </main>
+      </>
     );
   }
 
   return (
     <>
-      <div className="app-account-bar">
-        <AccountMenu username={user ? (accountData?.profile.username ?? 'Player') : null} onNavigate={navigate} onSignOut={signOut} />
-      </div>
+      <header className="site-header">
+        <WordChemistBrand onHome={backToPuzzles} />
+        <AccountMenu username={user ? (accountData?.profile.username ?? 'Player') : null} isPuzzleAdmin={user?.app_metadata?.role === 'puzzle_admin'} onNavigate={navigate} onSignOut={signOut} />
+      </header>
       {screen === 'play' && selectedPuzzle && (
         <PuzzlePlay key={`${selectedPuzzle.id}-${runId}`} puzzle={selectedPuzzle} onBack={backToPuzzles} onReplay={() => setRunId((id) => id + 1)} onRankedCompletion={refreshAccount} />
       )}
@@ -141,6 +166,8 @@ export default function App() {
       )}
       {screen === 'profile' && !user && <main className="page-shell state-shell"><h1>Sign in to view your profile</h1><button className="primary-button" type="button" onClick={() => setScreen('auth')}>Sign in</button></main>}
       {screen === 'leaderboard' && <LeaderboardPage key={selectedLeaderboardId ?? 'all'} initialPuzzleId={selectedLeaderboardId} onCancel={backToPuzzles} />}
+      {screen === 'puzzle-admin' && user?.app_metadata?.role === 'puzzle_admin' && <PuzzleAdminPage onCancel={backToPuzzles} onCatalogChanged={() => { void loadPuzzles(); refreshAccount(); }} />}
+      {screen === 'puzzle-admin' && user?.app_metadata?.role !== 'puzzle_admin' && <main className="page-shell state-shell"><h1>Admin access required</h1><p>This account cannot manage puzzles.</p><button className="secondary-button" type="button" onClick={backToPuzzles}>Return to puzzles</button></main>}
       {screen === 'puzzles' && (
         <PuzzlePicker
           puzzles={puzzles}
