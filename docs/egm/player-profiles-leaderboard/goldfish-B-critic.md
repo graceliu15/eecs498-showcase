@@ -1,0 +1,25 @@
+# Critical issues
+
+1. **The proposed ignore rules do not ensure the answer-bearing files stay out of the public repository.** The design says to add the legacy design and review artifacts to `.gitignore`, but those paths are already present in the Git index (`git ls-files` lists them). `.gitignore` does not untrack indexed files. The implementation needs an explicit removal or initial-publication procedure; otherwise the source repository can still disclose the answers (§2, `.gitignore`, §3).
+
+2. **Run ownership and authorization are unspecified after `start`.** `start` derives the user ID from a verified token, but the `submit` and `abandon` descriptions do not say how the caller is authorized for a run. The function must prevent one user from advancing or finishing another user’s run, and define how guest runs are authorized. A run ID alone should not silently become the authorization mechanism (§4, `game/index.ts`; migration’s `active_runs`).
+
+3. **Concurrent submissions can still advance a run twice.** The design requires atomic routines and says duplicate submissions cannot advance twice, but it does not specify a conditional step transition, locking rule, or idempotency mechanism. Two requests for the same answer could race and reveal two clues or produce inconsistent completion state. Define the concurrency guarantee and behavior for retries after a timeout (§4, migration; `game/index.ts`; `PuzzlePlay.tsx`).
+
+4. **Puzzle edits can invalidate active runs and make leaderboard times incomparable.** Runs refer to a puzzle ID, while clue steps and answers are stored as mutable rows. There is no versioning or policy for editing, reordering, or deleting a puzzle after a run starts or a best time is recorded. A run could be checked against changed answers, and scores from different puzzle versions could share one leaderboard (§4, migration; `game/index.ts`).
+
+5. **The database access boundary is not concrete enough to establish the claimed privacy guarantees.** The design names RLS, views, routines, and a server-only secret, but does not specify grants, routine execution privileges, view security mode, or column-level update restrictions. In particular, “own profile and best-time reads/username update” must prevent users from changing profile ownership fields, and public views must not accidentally bypass intended row policies (§4, migration).
+
+6. **The public game endpoint has no abuse controls.** It accepts guest requests and allows repeated answer submissions, but the design specifies no attempt throttling, run-creation limits, or request-size limits. This leaves the ranked endpoint open to automated guessing and resource exhaustion, undermining leaderboard reliability (§4, `game/index.ts`; migration).
+
+7. **Account creation and username updates lack defined failure behavior for uniqueness races.** The design relies on a case-insensitive unique username and an Auth insert trigger, but does not specify normalization, how concurrent registrations or edits resolve, or what the client sees when the trigger or uniqueness constraint rejects a sign-up. Since profile creation is tied to Auth creation, the implementation needs a defined atomicity and recovery path (§4, migration; `AuthForm.tsx`; `profileApi.ts`).
+
+8. **Expired and abandoned runs can accumulate without bound.** Expiry cleanup is deferred until later game operations, and reloads leave runs incomplete. With no scheduled cleanup, retention limit, or cleanup batch policy, stale rows can persist indefinitely during idle periods and grow with use (§4, migration; `game/index.ts`).
+
+9. **Puzzle publication rules are not enforced at the game boundary.** The design says the browser reads published summaries, but does not explicitly require `start` to reject unpublished puzzles or specify what happens if a puzzle becomes unpublished during a run. Without that check, callers may be able to start runs for puzzle IDs they obtain outside the public catalog (§4, migration; `game/index.ts`).
+
+10. **The authoritative duration and displayed timing anchor are underspecified.** The database records start and finish timestamps, while the function also returns a “server timing anchor” for a client display timer. The design does not define the anchor’s representation or how clock skew, network delay, timestamp precision, and duration rounding are handled. The saved result can remain server-authoritative, but the display may diverge unless its relationship to the stored start time is defined (§2; §4, migration; `game/index.ts`; `src/game/timer.ts`).
+
+11. **“Top ten” is ambiguous when a tie crosses the tenth place.** The design says tied times share rank and the leaderboard shows the top ten, but does not say whether that means ten rows maximum or all rows whose rank is ten or better. The latter can return more than ten rows; the former can split a tie (§2; §4, migration; `LeaderboardPage.tsx`).
+
+The orchestrator independently verified finding 1 with `git ls-files`: the legacy answer-bearing design and Goldfish paths are tracked.
