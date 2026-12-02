@@ -538,3 +538,242 @@ button:focus-visible, input:focus-visible, select:focus-visible, h1:focus-visibl
   .site-header .account-username { flex-basis: auto; }
   .admin-puzzle-item { align-items: flex-start; flex-direction: column; }
 }
+
+/* Expanded cosmic laboratory styling inspired by the supplied cover art. */
+:root {
+  --ink: #f6f1ff;
+  --muted: #b7afd8;
+  --line: #403367;
+  --paper: #11112b;
+  --accent: #a8ef8e;
+  --accent-dark: #b9a2ff;
+  --accent-hover: #caffac;
+  --focus: #f7d782;
+  --purple: #bb91ff;
+  --blue: #a7b8ff;
+  --green: #a8ef8e;
+  --pink: #f39ddb;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 51% 45%, rgb(78 41 145 / 25%), transparent 37rem),
+    radial-gradient(ellipse at 4% 88%, rgb(67 184 145 / 13%), transparent 24rem),
+    radial-gradient(ellipse at 94% 7%, rgb(90 57 195 / 20%), transparent 32rem),
+    linear-gradient(148deg, #09091c 0%, #0b0b22 45%, #10102d 100%);
+}
+
+body::before {
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle, rgb(223 202 255 / 80%) 0 1px, transparent 2px),
+    radial-gradient(circle, rgb(162 244 185 / 60%) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, rgb(247 157 228 / 60%) 0 1px, transparent 2px),
+    radial-gradient(circle, rgb(174 148 255 / 75%) 0 2px, transparent 3px);
+  background-position: 0 0, 31px 43px, 76px 17px, 101px 82px;
+  background-size: 121px 113px, 167px 151px, 211px 197px, 293px 257px;
+}
+
+body::after {
+  right: -10rem;
+  bottom: -14rem;
+  width: 43rem;
+  height: 35rem;
+  background: radial-gradient(ellipse, rgb(72 210 142 / 17%), rgb(119 72 205 / 14%) 42%, transparent 72%);
+  filter: blur(36px);
+}
+
+.page-shell { position: relative; isolation: isolate; }
+.page-shell::before {
+  position: absolute;
+  z-index: -1;
+  top: 1rem;
+  left: -24%;
+  width: 148%;
+  height: 17rem;
+  border: 1px solid rgb(155 115 255 / 10%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.1rem rgb(138 100 255 / 2%), 0 0 3rem rgb(144 91 255 / 7%);
+  content: '';
+  pointer-events: none;
+  transform: rotate(-4deg);
+}
+.page-shell::after {
+  position: absolute;
+  z-index: -1;
+  top: 3rem;
+  right: -13%;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, rgb(210 188 255 / 18%), rgb(144 95 230 / 5%) 42%, transparent 72%);
+  content: '';
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.site-header { border-bottom-color: rgb(174 145 255 / 23%); }
+.brand-flask { filter: drop-shadow(0 0 13px rgb(166 112 255 / 48%)) drop-shadow(0 0 24px rgb(105 232 165 / 22%)); }
+.brand-title { text-shadow: 0 0 24px rgb(185 151 255 / 24%); }
+.brand-home-button:hover .brand-flask { filter: drop-shadow(0 0 16px rgb(166 112 255 / 70%)) drop-shadow(0 0 28px rgb(105 232 165 / 36%)); }
+
+.page-heading h1 {
+  font-size: clamp(2.6rem, 8vw, 4.25rem);
+  letter-spacing: -0.055em;
+  text-shadow: 0 2px 0 rgb(15 11 37 / 85%), 0 0 28px rgb(165 129 255 / 25%);
+}
+.page-heading h1:focus-visible { outline: none; }
+.page-heading .eyebrow { color: #b8a1ff; }
+.page-heading .intro { max-width: 38rem; color: #c0b9e2; }
+
+.puzzle-list { gap: 1.05rem; }
+.puzzle-card {
+  min-height: 6.15rem;
+  padding: 1.25rem 1.45rem;
+  border-color: rgb(155 130 230 / 28%);
+  border-left: 4px solid #9be98e;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 92% 15%, rgb(157 112 255 / 13%), transparent 8rem),
+    linear-gradient(115deg, rgb(21 19 51 / 98%), rgb(16 20 43 / 97%));
+  box-shadow: inset 0 1px rgb(255 255 255 / 5%), 0 12px 30px rgb(0 0 0 / 22%), 0 0 18px rgb(111 77 204 / 7%);
+}
+.puzzle-card::after {
+  top: 1.05rem;
+  right: 1.2rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-color: rgb(244 178 239 / 82%);
+  background: radial-gradient(circle at 32% 27%, #fff3ff 0 9%, #f19fdf 31%, #a950bf 68%, rgb(103 58 159 / 24%) 82%);
+  box-shadow: 0 0 9px rgb(248 164 239 / 78%), 0 0 22px rgb(199 105 239 / 32%);
+}
+.puzzle-card-title { padding-right: 2rem; font-size: 1.23rem; text-shadow: 0 0 16px rgb(183 158 255 / 12%); }
+.puzzle-card-meta { color: #b8afd8; }
+.puzzle-card-meta strong { color: #fff; text-shadow: 0 0 10px rgb(164 183 255 / 25%); }
+.puzzle-card:hover {
+  border-color: rgb(176 144 255 / 66%);
+  border-left-color: #c4ffa1;
+  background:
+    radial-gradient(circle at 92% 15%, rgb(157 112 255 / 22%), transparent 9rem),
+    linear-gradient(115deg, #211b4c, #152740);
+  box-shadow: inset 0 1px rgb(255 255 255 / 8%), 0 17px 38px rgb(0 0 0 / 34%), 0 0 25px rgb(157 112 255 / 18%);
+}
+.puzzle-board-link { padding: 0.45rem 0.8rem; color: #b5c2ff; text-shadow: 0 0 13px rgb(160 174 255 / 24%); }
+.puzzle-board-link:hover { color: #e5d6ff; }
+.personal-best { color: #c3f69e; text-shadow: 0 0 14px rgb(157 235 134 / 23%); }
+
+.play-shell { position: relative; }
+.play-topbar { margin-bottom: 1.7rem; }
+.back-button { color: #bca8ff; }
+.timer-control { padding: 0.45rem 0.7rem; border: 1px solid rgb(166 139 236 / 27%); border-radius: 999px; background: rgb(19 18 45 / 72%); box-shadow: inset 0 1px rgb(255 255 255 / 4%); }
+.timer { color: #ffe39a; text-shadow: 0 0 16px rgb(255 209 112 / 32%); }
+.timer-control .text-button { color: #b9adff; }
+.puzzle-heading h1 { font-size: clamp(2.3rem, 7vw, 3.6rem); }
+.step-count { color: #c9b8ff; }
+
+.word-ladder { position: relative; gap: 0.72rem; }
+.word-ladder::before {
+  position: absolute;
+  z-index: -1;
+  top: 1.6rem;
+  bottom: 1.6rem;
+  left: 1.7rem;
+  width: 2px;
+  background: linear-gradient(#f1ce75, #a58aff 45%, #86e99b);
+  box-shadow: 0 0 12px rgb(160 126 255 / 48%);
+  content: '';
+}
+.ladder-rung {
+  min-height: 4rem;
+  border-color: rgb(161 142 216 / 27%);
+  background: linear-gradient(105deg, rgb(24 23 55 / 98%), rgb(15 20 43 / 98%));
+  box-shadow: inset 0 1px rgb(255 255 255 / 4%), 0 8px 22px rgb(0 0 0 / 15%);
+}
+.start-rung { border-color: rgb(246 211 130 / 54%); background: linear-gradient(105deg, #302644, #1d1b39); box-shadow: inset 3px 0 #f0ce7c, 0 0 20px rgb(240 206 124 / 9%); }
+.start-rung .rung-label { color: #ffdf91; }
+.ladder-rung:not(.start-rung) .rung-label { color: #a8ef8e; }
+.ladder-word { text-shadow: 0 0 15px rgb(188 164 255 / 24%); }
+
+.clue-panel, .completion-panel {
+  border-color: rgb(167 136 237 / 33%);
+  border-top-color: rgb(170 241 148 / 72%);
+  background:
+    radial-gradient(circle at 100% 0%, rgb(137 88 222 / 16%), transparent 15rem),
+    linear-gradient(145deg, rgb(23 21 53 / 99%), rgb(14 19 40 / 99%));
+  box-shadow: inset 0 1px rgb(255 255 255 / 6%), 0 20px 50px rgb(0 0 0 / 32%), 0 0 30px rgb(107 72 205 / 10%);
+}
+.clue-panel::before, .completion-panel::before {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.3rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #bca1ff;
+  box-shadow: 1.4rem 1.6rem 0 -0.05rem #8de7a4, -0.65rem 2.9rem 0 -0.12rem #f2a7e3, 0 0 14px #bca1ff;
+  content: '';
+}
+.clue-text { text-shadow: 0 0 20px rgb(207 192 255 / 12%); }
+.answer-controls input, .stacked-form input, .inline-form input, .select-label select, .puzzle-edit-panel textarea {
+  border-color: rgb(160 139 221 / 40%);
+  border-radius: 0.72rem;
+  background: linear-gradient(130deg, #0c1028, #151331);
+  box-shadow: inset 0 2px 10px rgb(0 0 0 / 34%), 0 0 0 1px rgb(255 255 255 / 2%);
+}
+.answer-controls input:focus, .stacked-form input:focus, .inline-form input:focus, .select-label select:focus, .puzzle-edit-panel textarea:focus { border-color: #b9a0ff; box-shadow: 0 0 0 3px rgb(169 136 255 / 17%), 0 0 18px rgb(169 136 255 / 11%); }
+.primary-button {
+  border-color: #c1f69e;
+  border-radius: 0.72rem;
+  background: linear-gradient(115deg, #c4fb98 0%, #94e88b 55%, #75d9a1 100%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 52%), 0 6px 18px rgb(107 224 133 / 20%), 0 0 22px rgb(117 230 148 / 12%);
+}
+.primary-button:hover:not(:disabled) { background: linear-gradient(115deg, #ddffb7, #a9f19c 55%, #8be7b0); box-shadow: inset 0 1px #fff, 0 8px 24px rgb(107 224 133 / 30%); }
+.secondary-button, .text-button { color: #c4b3ff; }
+.secondary-button { border-color: rgb(165 139 231 / 34%); background: linear-gradient(125deg, rgb(39 32 79 / 77%), rgb(28 30 62 / 82%)); }
+.secondary-button:hover { background: linear-gradient(125deg, rgb(58 45 108 / 88%), rgb(34 45 74 / 88%)); }
+.text-button:hover { background: rgb(157 122 245 / 14%); }
+.live-feedback { color: #abf09d; text-shadow: 0 0 12px rgb(130 231 150 / 18%); }
+.completion-time { color: #ffe193; text-shadow: 0 0 24px rgb(255 215 128 / 40%); }
+.new-best-badge { border-color: #bb954e; background: linear-gradient(125deg, #48382c, #342446); color: #ffe396; }
+
+.form-panel, .profile-section, .profile-actions, .admin-puzzle-item {
+  border-color: rgb(159 136 225 / 30%);
+  background: linear-gradient(145deg, rgb(25 23 57 / 97%), rgb(14 19 40 / 98%));
+  box-shadow: inset 0 1px rgb(255 255 255 / 5%), 0 15px 36px rgb(0 0 0 / 24%);
+}
+.segmented-control { border-color: rgb(158 133 227 / 32%); background: #0d1027; }
+.segmented-control button { color: #bdb0e9; }
+.segmented-control button.selected { border-color: #8d78cf; background: linear-gradient(130deg, #302650, #202846); color: #fff; }
+.record-card { border-color: rgb(158 138 223 / 26%); background: linear-gradient(115deg, #14152f, #1a1936); }
+.record-card strong { color: #f4edff; }
+.record-time { color: #ffdf91; }
+.profile-username strong { color: #a9efae; }
+.leaderboard-table th { background: linear-gradient(110deg, #29224b, #202747); color: #ffe193; }
+.leaderboard-table td { border-color: rgb(164 144 220 / 20%); }
+.leaderboard-table tbody tr:nth-child(odd) { background: rgb(177 149 255 / 4%); }
+.leaderboard-table tbody tr:hover { background: rgb(152 235 149 / 8%); }
+.table-scroll { border-color: rgb(159 136 225 / 32%); box-shadow: 0 14px 32px rgb(0 0 0 / 18%); }
+.error-panel, .run-error { border-color: rgb(255 132 185 / 46%); background: linear-gradient(130deg, #351e3c, #251d3c); }
+.error-panel p, .form-error { color: #ffb4d0; }
+.form-success { color: #b8f2a0; }
+.danger-button { border-color: #ab5a90; background: linear-gradient(130deg, #43223f, #30203c); color: #ffc1e0; }
+.danger-button:hover:not(:disabled) { background: linear-gradient(130deg, #572b4f, #3b2549); }
+.empty-state { border-color: rgb(168 145 230 / 38%); background: linear-gradient(130deg, rgb(27 23 58 / 85%), rgb(15 20 42 / 88%)); }
+.state-message { color: #c2b4ff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .puzzle-card::after { animation: potion-pulse 3.6s ease-in-out infinite; }
+  .brand-flask .flask-bubble { animation: bubble-rise 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .brand-flask .flask-bubble-small { animation-delay: -1.4s; }
+  .puzzle-card:hover { transition-duration: 220ms; }
+}
+@keyframes potion-pulse { 0%, 100% { filter: brightness(0.92); } 50% { filter: brightness(1.3); } }
+@keyframes bubble-rise { 0%, 100% { translate: 0 1px; opacity: 0.75; } 50% { translate: 0 -2px; opacity: 1; } }
+
+@media (max-width: 40rem) {
+  .page-shell::before { top: 0.5rem; left: -35%; width: 170%; height: 12rem; }
+  .page-shell::after { top: 2rem; right: -15%; width: 8rem; height: 8rem; }
+  .puzzle-card { min-height: 5.7rem; padding: 1.1rem 1.15rem; }
+  .word-ladder::before { left: 1.35rem; }
+  .ladder-rung { padding-inline: 0.8rem; }
+}
