@@ -17,8 +17,8 @@ port = 54323
 
 [auth]
 enabled = true
-site_url = "https://graceliu15.github.io/eecs498-showcase/"
-additional_redirect_urls = ["http://localhost:5173/"]
+site_url = "https://graceliu15.github.io/word-chemist/"
+additional_redirect_urls = ["https://graceliu15.github.io/word-chemist/", "http://localhost:5173/"]
 enable_signup = true
 
 [auth.email]

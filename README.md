@@ -30,7 +30,7 @@ Vite writes production files to `dist/`. Never put a Supabase service-role/secre
 
 1. Create a Supabase project and copy its Project URL and publishable key into local `.env.local`. Set local `VITE_APP_BASE_URL=http://localhost:5173/`.
 2. Install the Supabase CLI, authenticate it, and link the project. Apply both SQL files in `supabase/migrations/` with `supabase db push` (or run them in order in the SQL Editor). The migrations create the profile, puzzle, private answer, active run, replay, best-time, rate-limit, and admin puzzle-management schema. They contain no puzzle clues or answers.
-3. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://graceliu15.github.io/eecs498-showcase/` and add exactly these redirect URLs: `https://graceliu15.github.io/eecs498-showcase/` and `http://localhost:5173/`. Configure email confirmation and password recovery templates to use the Supabase action link and return to the configured application URL.
+3. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://graceliu15.github.io/word-chemist/` and add exactly these redirect URLs: `https://graceliu15.github.io/word-chemist/` and `http://localhost:5173/`. Configure email confirmation and password recovery templates to use the Supabase action link and return to the configured application URL.
 4. Deploy the four functions from the repository root:
 
    ```sh
@@ -45,7 +45,7 @@ Vite writes production files to `dist/`. Never put a Supabase service-role/secre
 
    - `VITE_SUPABASE_URL`: Supabase Project URL
    - `VITE_SUPABASE_PUBLISHABLE_KEY`: Supabase publishable key
-   - `VITE_APP_BASE_URL`: `https://graceliu15.github.io/eecs498-showcase/`
+   - `VITE_APP_BASE_URL`: `https://graceliu15.github.io/word-chemist/`
 
    The Pages deployment workflow requires these values for `main` deployments. Pull request builds can run without them. Never add the service-role key or HMAC secret to GitHub Pages variables or workflow build environment.
 
@@ -76,7 +76,7 @@ Push this repository to GitHub with `main` as its publishing branch. In **Settin
 The current project site URL is:
 
 ```text
-https://graceliu15.github.io/eecs498-showcase/
+https://graceliu15.github.io/word-chemist/
 ```
 
 This repository contains legacy answer-bearing puzzle and review files in its Git history. `.gitignore` cannot remove already tracked files or past commits. Before making the source repository public, preserve private copies and rewrite every branch/tag history intended for publication, for example:
